@@ -1,6 +1,8 @@
 // Pronar: Nart Aliti
 #include "SeatMap.h"
 
+#include <cctype>
+
 namespace {
 
 bool inBounds(int row, int col) {
@@ -49,12 +51,45 @@ void SeatMap::display() const {
     // me numrat e kolonave poshte.
 }
 
-bool SeatMap::parseSeat(const std::string& /*code*/, int& /*row*/, int& /*col*/) {
-    // TODO(Nart): "c7" ose "C7" -> row=2, col=6. Refuzo "Z99", "", "7C".
-    return false;
+bool SeatMap::parseSeat(const std::string& code, int& row, int& col) {
+    // Heq hapesirat ne fillim dhe ne fund, p.sh. " c7 " -> "c7".
+    const auto first = code.find_first_not_of(" \t");
+    if (first == std::string::npos) {
+        return false;
+    }
+    const auto last = code.find_last_not_of(" \t");
+    const std::string s = code.substr(first, last - first + 1);
+
+    // Shkronja e rreshtit + 1 ose 2 shifra per numrin e ulses.
+    if (s.size() < 2 || s.size() > 3) {
+        return false;
+    }
+
+    const char letter = static_cast<char>(std::toupper(static_cast<unsigned char>(s[0])));
+    const int parsedRow = letter - 'A';
+    if (parsedRow < 0 || parsedRow >= ROWS) {
+        return false;
+    }
+
+    int number = 0;
+    for (std::size_t i = 1; i < s.size(); ++i) {
+        if (!std::isdigit(static_cast<unsigned char>(s[i]))) {
+            return false;
+        }
+        number = number * 10 + (s[i] - '0');
+    }
+    if (number < 1 || number > COLS) {
+        return false;
+    }
+
+    row = parsedRow;
+    col = number - 1;
+    return true;
 }
 
-std::string SeatMap::seatLabel(int /*row*/, int /*col*/) {
-    // TODO(Nart)
-    return "";
+std::string SeatMap::seatLabel(int row, int col) {
+    if (!inBounds(row, col)) {
+        return "";
+    }
+    return std::string(1, static_cast<char>('A' + row)) + std::to_string(col + 1);
 }
