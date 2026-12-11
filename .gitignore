@@ -1,0 +1,20 @@
+# Build
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.exe
+*.out
+*.app
+cinema
+
+# IDE / editor
+.vscode/
+.idea/
+.cache/
+*.swp
+.DS_Store
+
+# Te dhena qe krijohen gjate ekzekutimit (te dhenat shembull ne data/ ruhen ne repo)
+data/*.bak
