@@ -2,6 +2,7 @@
 #include "SeatMap.h"
 
 #include <cctype>
+#include <iostream>
 
 namespace {
 
@@ -46,9 +47,40 @@ int SeatMap::availableCount() const {
 }
 
 void SeatMap::display() const {
-    // TODO(Nart): vizato "EKRANI" lart dhe cdo rresht si:
-    //   A  [ ] [ ] [X] [ ] ...
-    // me numrat e kolonave poshte.
+    // Cdo ulese zen 4 karaktere ("[ ] "), rreshti fillon me 5 ("  A  ").
+    const int rowPrefix = 5;
+    const int hallWidth = COLS * 4 - 1;
+    const std::string screen = " EKRANI ";
+    const int sidePadding = (hallWidth - static_cast<int>(screen.size())) / 2;
+
+    std::cout << "\n" << std::string(rowPrefix, ' ')
+              << std::string(sidePadding, '=') << screen
+              << std::string(hallWidth - sidePadding - static_cast<int>(screen.size()), '=')
+              << "\n\n";
+
+    for (int row = 0; row < ROWS; ++row) {
+        std::cout << "  " << static_cast<char>('A' + row) << "  ";
+        for (int col = 0; col < COLS; ++col) {
+            std::cout << (taken[row][col] ? "[X]" : "[ ]");
+            if (col < COLS - 1) {
+                std::cout << ' ';
+            }
+        }
+        std::cout << '\n';
+    }
+
+    // Numrat e kolonave, te qendruar poshte cdo uleseje.
+    std::cout << std::string(rowPrefix, ' ');
+    for (int col = 0; col < COLS; ++col) {
+        const std::string number = std::to_string(col + 1);
+        std::cout << (number.size() == 1 ? " " + number + " " : number + " ");
+        if (col < COLS - 1) {
+            std::cout << ' ';
+        }
+    }
+
+    std::cout << "\n\n  [ ] e lire   [X] e zene   Te lira: "
+              << availableCount() << "/" << ROWS * COLS << "\n\n";
 }
 
 bool SeatMap::parseSeat(const std::string& code, int& row, int& col) {
