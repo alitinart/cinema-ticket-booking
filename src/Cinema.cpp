@@ -4,10 +4,17 @@
 // Filmat dhe shfaqjet - Omer Hoti
 // =====================================================================
 
-int Cinema::addMovie(const std::string& /*title*/, const std::string& /*genre*/,
-                     int /*durationMinutes*/, const std::string& /*ageRating*/) {
-    // TODO(Omer): krijo filmin me nextMovieId++, shtoje ne `movies`, kthe id-ne.
-    return -1;
+int Cinema::addMovie(const std::string& title, const std::string& genre,
+    int durationMinutes, const std::string& ageRating) {
+
+    Movie movie;
+    movie.id = nextMovieId++;
+    movie.title = title;
+    movie.genre = genre;
+    movie.durationMinutes = durationMinutes;
+    movie.ageRating = ageRating;
+    movies.push_back(movie);
+    return movie.id;
 }
 
 bool Cinema::removeMovie(int /*movieId*/) {
@@ -15,8 +22,12 @@ bool Cinema::removeMovie(int /*movieId*/) {
     return false;
 }
 
-const Movie* Cinema::findMovie(int /*movieId*/) const {
-    // TODO(Omer)
+const Movie* Cinema::findMovie(int movieId) const {
+    for (const Movie& movie : movies) {
+        if (movie.id == movieId) {
+            return &movie;
+        }
+    }
     return nullptr;
 }
 
