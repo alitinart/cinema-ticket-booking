@@ -131,11 +131,32 @@ SeatMap* Cinema::seatsFor(int showtimeId) {
     return &it->second;
 }
 
-int Cinema::bookSeat(int /*showtimeId*/, const std::string& /*seatCode*/,
-                     TicketType /*type*/, const std::string& /*customerName*/) {
-    // TODO(Nart): parseSeat -> kontrollo qe ulesja eshte e lire -> book() ->
-    // krijo Ticket me calculatePrice(type) -> kthe id-ne e biletes.
-    return -1;
+int Cinema::bookSeat(int showtimeId, const std::string& seatCode,
+                     TicketType type, const std::string& customerName) {
+    SeatMap* seats = seatsFor(showtimeId);
+    if (seats == nullptr) {
+        return -1;   // shfaqja nuk ekziston
+    }
+
+    int row = 0;
+    int col = 0;
+    if (!SeatMap::parseSeat(seatCode, row, col)) {
+        return -1;   // kodi i ulses eshte gabim, p.sh. "Z99"
+    }
+    if (!seats->book(row, col)) {
+        return -1;   // ulesja eshte e zene
+    }
+
+    Ticket ticket;
+    ticket.id = nextTicketId++;
+    ticket.showtimeId = showtimeId;
+    ticket.row = row;
+    ticket.col = col;
+    ticket.type = type;
+    ticket.priceCents = calculatePrice(type);
+    ticket.customerName = customerName;
+    tickets.push_back(ticket);
+    return ticket.id;
 }
 
 bool Cinema::cancelTicket(int /*ticketId*/) {
