@@ -1,4 +1,6 @@
 #include "Cinema.h"
+#include <algorithm>
+#include <cctype>
 
 // =====================================================================
 // Filmat dhe shfaqjet - Omer Hoti
@@ -58,6 +60,26 @@ const Movie* Cinema::findMovie(int movieId) const {
 
 const std::vector<Movie>& Cinema::getMovies() const {
     return movies;
+} namespace {
+    // "BatMan" -> "batman", qe kerkimi te mos e dalloje shkronjen e madhe.
+    std::string toLower(std::string text) {
+        std::transform(text.begin(), text.end(), text.begin(),
+
+       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+
+        return text;
+    }
+    } // namespace
+    std::vector<Movie> Cinema::searchMovies(const std::string& text) const {
+    const std::string needle = toLower(text);
+    std::vector<Movie> result;
+    for (const Movie& movie : movies) {
+        if (toLower(movie.title).find(needle) != std::string::npos ||
+            toLower(movie.genre).find(needle) != std::string::npos) {
+            result.push_back(movie);
+        }
+    }
+    return result;
 }
 
 int Cinema::addShowtime(int movieId, const std::string& date,
