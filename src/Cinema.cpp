@@ -60,11 +60,12 @@ const Movie* Cinema::findMovie(int movieId) const {
 
 const std::vector<Movie>& Cinema::getMovies() const {
     return movies;
-} namespace {
+} 
+
+namespace {
     // "BatMan" -> "batman", qe kerkimi te mos e dalloje shkronjen e madhe.
     std::string toLower(std::string text) {
         std::transform(text.begin(), text.end(), text.begin(),
-
        [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
         return text;
