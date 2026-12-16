@@ -18,7 +18,8 @@ public:
     bool removeMovie(int movieId);                                         // false nese ka shfaqje me bileta
     const Movie* findMovie(int movieId) const;                             // nullptr nese nuk ekziston
     const std::vector<Movie>& getMovies() const;
-
+    std::vector<Movie> searchMovies(const std::string& text) const;
+    
     int addShowtime(int movieId, const std::string& date,
                     const std::string& time, int hall);                    // kthen id, ose -1 nese filmi s'ekziston
     const Showtime* findShowtime(int showtimeId) const;
