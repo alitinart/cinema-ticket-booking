@@ -123,25 +123,62 @@ std::vector<Showtime> Cinema::getShowtimesForMovie(int movieId) const {
 // Rezervimet - Nart Aliti
 // =====================================================================
 
-SeatMap* Cinema::seatsFor(int /*showtimeId*/) {
-    // TODO(Nart): kthe harten nga `seatMaps`, ose nullptr nese shfaqja s'ekziston.
-    return nullptr;
+SeatMap* Cinema::seatsFor(int showtimeId) {
+    auto it = seatMaps.find(showtimeId);
+    if (it == seatMaps.end()) {
+        return nullptr;   // kjo shfaqje nuk ekziston
+    }
+    return &it->second;
 }
 
-int Cinema::bookSeat(int /*showtimeId*/, const std::string& /*seatCode*/,
-                     TicketType /*type*/, const std::string& /*customerName*/) {
-    // TODO(Nart): parseSeat -> kontrollo qe ulesja eshte e lire -> book() ->
-    // krijo Ticket me calculatePrice(type) -> kthe id-ne e biletes.
-    return -1;
+int Cinema::bookSeat(int showtimeId, const std::string& seatCode,
+                     TicketType type, const std::string& customerName) {
+    SeatMap* seats = seatsFor(showtimeId);
+    if (seats == nullptr) {
+        return -1;   // shfaqja nuk ekziston
+    }
+
+    int row = 0;
+    int col = 0;
+    if (!SeatMap::parseSeat(seatCode, row, col)) {
+        return -1;   // kodi i ulses eshte gabim, p.sh. "Z99"
+    }
+    if (!seats->book(row, col)) {
+        return -1;   // ulesja eshte e zene
+    }
+
+    Ticket ticket;
+    ticket.id = nextTicketId++;
+    ticket.showtimeId = showtimeId;
+    ticket.row = row;
+    ticket.col = col;
+    ticket.type = type;
+    ticket.priceCents = calculatePrice(type);
+    ticket.customerName = customerName;
+    tickets.push_back(ticket);
+    return ticket.id;
 }
 
-bool Cinema::cancelTicket(int /*ticketId*/) {
-    // TODO(Nart): gjej bileten, liro ulesen me release(), fshije nga `tickets`.
-    return false;
+bool Cinema::cancelTicket(int ticketId) {
+    for (auto it = tickets.begin(); it != tickets.end(); ++it) {
+        if (it->id == ticketId) {
+            SeatMap* seats = seatsFor(it->showtimeId);
+            if (seats != nullptr) {
+                seats->release(it->row, it->col);   // ulesja behet perseri e lire
+            }
+            tickets.erase(it);
+            return true;
+        }
+    }
+    return false;   // bileta nuk ekziston
 }
 
-const Ticket* Cinema::findTicket(int /*ticketId*/) const {
-    // TODO(Nart)
+const Ticket* Cinema::findTicket(int ticketId) const {
+    for (const Ticket& ticket : tickets) {
+        if (ticket.id == ticketId) {
+            return &ticket;
+        }
+    }
     return nullptr;
 }
 

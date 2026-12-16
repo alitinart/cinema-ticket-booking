@@ -16,5 +16,7 @@ cinema
 *.swp
 .DS_Store
 
-# Te dhena qe krijohen gjate ekzekutimit (te dhenat shembull ne data/ ruhen ne repo)
+# Te dhenat qe programi ruan gjate ekzekutimit. Secili ka te dhenat e veta,
+# prandaj nuk shkojne ne repo (perndryshe do te kishim konflikte pas cdo ekzekutimi).
+data/*.csv
 data/*.bak
