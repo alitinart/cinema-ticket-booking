@@ -159,9 +159,18 @@ int Cinema::bookSeat(int showtimeId, const std::string& seatCode,
     return ticket.id;
 }
 
-bool Cinema::cancelTicket(int /*ticketId*/) {
-    // TODO(Nart): gjej bileten, liro ulesen me release(), fshije nga `tickets`.
-    return false;
+bool Cinema::cancelTicket(int ticketId) {
+    for (auto it = tickets.begin(); it != tickets.end(); ++it) {
+        if (it->id == ticketId) {
+            SeatMap* seats = seatsFor(it->showtimeId);
+            if (seats != nullptr) {
+                seats->release(it->row, it->col);   // ulesja behet perseri e lire
+            }
+            tickets.erase(it);
+            return true;
+        }
+    }
+    return false;   // bileta nuk ekziston
 }
 
 const Ticket* Cinema::findTicket(int ticketId) const {
