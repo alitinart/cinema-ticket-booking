@@ -35,21 +35,40 @@ const std::vector<Movie>& Cinema::getMovies() const {
     return movies;
 }
 
-int Cinema::addShowtime(int /*movieId*/, const std::string& /*date*/,
-                        const std::string& /*time*/, int /*hall*/) {
-    // TODO(Omer): kontrollo qe filmi ekziston; krijo shfaqjen dhe nje SeatMap bosh
-    // per te ne `seatMaps`.
-    return -1;
+int Cinema::addShowtime(int movieId, const std::string& date,
+    const std::string& time, int hall) {
+
+    if (findMovie(movieId) == nullptr) {
+        return -1; // filmi nuk ekziston
+    }
+    Showtime showtime;
+    showtime.id = nextShowtimeId++;
+    showtime.movieId = movieId;
+    showtime.date = date;
+    showtime.time = time;
+    showtime.hall = hall;
+    showtimes.push_back(showtime);
+    seatMaps[showtime.id] = SeatMap();
+    return showtime.id;
 }
 
-const Showtime* Cinema::findShowtime(int /*showtimeId*/) const {
-    // TODO(Omer)
+const Showtime* Cinema::findShowtime(int showtimeId) const {
+    for (const Showtime& showtime : showtimes) {
+        if (showtime.id == showtimeId) {
+            return &showtime;
+        }
+    }
     return nullptr;
 }
 
-std::vector<Showtime> Cinema::getShowtimesForMovie(int /*movieId*/) const {
-    // TODO(Omer)
-    return {};
+std::vector<Showtime> Cinema::getShowtimesForMovie(int movieId) const {
+    std::vector<Showtime> result;
+    for (const Showtime& showtime : showtimes) {
+        if (showtime.movieId == movieId) {
+            result.push_back(showtime);
+        }
+    }
+    return result;
 }
 
 // =====================================================================
