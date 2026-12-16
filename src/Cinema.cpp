@@ -123,9 +123,12 @@ std::vector<Showtime> Cinema::getShowtimesForMovie(int movieId) const {
 // Rezervimet - Nart Aliti
 // =====================================================================
 
-SeatMap* Cinema::seatsFor(int /*showtimeId*/) {
-    // TODO(Nart): kthe harten nga `seatMaps`, ose nullptr nese shfaqja s'ekziston.
-    return nullptr;
+SeatMap* Cinema::seatsFor(int showtimeId) {
+    auto it = seatMaps.find(showtimeId);
+    if (it == seatMaps.end()) {
+        return nullptr;   // kjo shfaqje nuk ekziston
+    }
+    return &it->second;
 }
 
 int Cinema::bookSeat(int /*showtimeId*/, const std::string& /*seatCode*/,
@@ -140,8 +143,12 @@ bool Cinema::cancelTicket(int /*ticketId*/) {
     return false;
 }
 
-const Ticket* Cinema::findTicket(int /*ticketId*/) const {
-    // TODO(Nart)
+const Ticket* Cinema::findTicket(int ticketId) const {
+    for (const Ticket& ticket : tickets) {
+        if (ticket.id == ticketId) {
+            return &ticket;
+        }
+    }
     return nullptr;
 }
 
