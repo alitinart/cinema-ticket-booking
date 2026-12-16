@@ -17,9 +17,34 @@ int Cinema::addMovie(const std::string& title, const std::string& genre,
     return movie.id;
 }
 
-bool Cinema::removeMovie(int /*movieId*/) {
-    // TODO(Omer): fshi filmin vetem nese asnje shfaqje e tij nuk ka bileta te shitura.
-    return false;
+bool Cinema::removeMovie(int movieId) {
+    if (findMovie(movieId) == nullptr) {
+        return false;
+    }
+    // Nese per kete film eshte shitur qofte edhe nje bilete, nuk e fshijme.
+    for (const Ticket& ticket : tickets) {
+        const Showtime* showtime = findShowtime(ticket.showtimeId);
+        if (showtime != nullptr && showtime->movieId == movieId) {
+            return false;
+        }
+    }
+    // Fshi shfaqjet e filmit bashke me sallat e tyre.
+    for (auto it = showtimes.begin(); it != showtimes.end();) {
+        if (it->movieId == movieId) {
+            seatMaps.erase(it->id);
+            it = showtimes.erase(it);
+        } else {
+            ++it;
+        }
+    }
+    // Fshi vete filmin.
+    for (auto it = movies.begin(); it != movies.end(); ++it) {
+        if (it->id == movieId) {
+            movies.erase(it);
+            break;
+        }
+    }
+    return true;
 }
 
 const Movie* Cinema::findMovie(int movieId) const {
