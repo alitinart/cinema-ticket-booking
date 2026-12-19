@@ -1,4 +1,3 @@
-
 // Pronar: Pashtrik Gegaj
 #include "Menu.h"
 #include "Cinema.h"
@@ -6,7 +5,6 @@
 
 #include <iostream>
 #include <limits>
-#include <vector>
 
 // Shfaq filmat dhe oraret
 void showMovies(Cinema& cinema) {
