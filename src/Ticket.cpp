@@ -1,9 +1,12 @@
 // Pronar: Hadi Kicaj
 #include "Ticket.h"
-
-long long calculatePrice(TicketType /*type*/) {
-    // TODO(Hadi): p.sh. I rritur 100%, Femije 50%, Student 70%, Pensionist 60%
-    // i BASE_PRICE_CENTS.
+long long calculatePrice(TicketType type) {
+    switch (type) {
+        case TicketType::Adult:   return BASE_PRICE_CENTS;
+        case TicketType::Child:   return BASE_PRICE_CENTS * 50 / 100;
+        case TicketType::Student: return BASE_PRICE_CENTS * 70 / 100;
+        case TicketType::Senior:  return BASE_PRICE_CENTS * 60 / 100;
+    }
     return BASE_PRICE_CENTS;
 }
 
