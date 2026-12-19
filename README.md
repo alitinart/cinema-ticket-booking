@@ -4,6 +4,8 @@ Program në terminal, në C++, për rezervimin e biletave të kinemasë. Klienti
 
 Projekti 4 për lëndën Veglat bazë softuerike, FIEK, Universiteti i Prishtinës.
 
+![Programi duke punuar: shtimi i filmit, harta e ulëseve, rezervimi i C7 dhe fatura](docs/demo.gif)
+
 ## Çka bën programi
 
 - Shfaq filmat dhe shfaqjet me datë, orë dhe sallë.
@@ -14,7 +16,7 @@ Projekti 4 për lëndën Veglat bazë softuerike, FIEK, Universiteti i Prishtin�
 - Anulon biletën dhe e liron ulësen.
 - Ruan të dhënat në `data/` si CSV dhe i ngarkon kur niset programi.
 
-Projekti është në zhvillim. Secila veçori shtohet me pull request.
+Versioni 1.0 është i plotë. Secila veçori u shtua me pull request të veçantë.
 
 ## Si ta nisësh
 
