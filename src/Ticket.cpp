@@ -7,9 +7,14 @@ long long calculatePrice(TicketType /*type*/) {
     return BASE_PRICE_CENTS;
 }
 
-std::string ticketTypeName(TicketType /*type*/) {
-    // TODO(Hadi)
-    return "";
+std::string ticketTypeName(TicketType type) {
+    switch (type) {
+        case TicketType::Adult:   return "I rritur";
+        case TicketType::Child:   return "Femije";
+        case TicketType::Student: return "Student";
+        case TicketType::Senior:  return "Pensionist";
+    }
+    return "I panjohur";
 }
 
 void printReceipt(const Ticket& /*ticket*/, const Movie& /*movie*/, const Showtime& /*showtime*/) {

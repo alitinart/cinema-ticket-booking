@@ -1,0 +1,44 @@
+[
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/Cinema.cpp.o -c /workspaces/cinema-ticket-booking/src/Cinema.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/Cinema.cpp",
+  "output": "CMakeFiles/cinema.dir/src/Cinema.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/FileManager.cpp.o -c /workspaces/cinema-ticket-booking/src/FileManager.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/FileManager.cpp",
+  "output": "CMakeFiles/cinema.dir/src/FileManager.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/Menu.cpp.o -c /workspaces/cinema-ticket-booking/src/Menu.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/Menu.cpp",
+  "output": "CMakeFiles/cinema.dir/src/Menu.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/SeatMap.cpp.o -c /workspaces/cinema-ticket-booking/src/SeatMap.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/SeatMap.cpp",
+  "output": "CMakeFiles/cinema.dir/src/SeatMap.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/Ticket.cpp.o -c /workspaces/cinema-ticket-booking/src/Ticket.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/Ticket.cpp",
+  "output": "CMakeFiles/cinema.dir/src/Ticket.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/Utils.cpp.o -c /workspaces/cinema-ticket-booking/src/Utils.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/Utils.cpp",
+  "output": "CMakeFiles/cinema.dir/src/Utils.cpp.o"
+},
+{
+  "directory": "/workspaces/cinema-ticket-booking",
+  "command": "/usr/bin/c++  -I/workspaces/cinema-ticket-booking/include -std=c++17 -Wall -Wextra -o CMakeFiles/cinema.dir/src/main.cpp.o -c /workspaces/cinema-ticket-booking/src/main.cpp",
+  "file": "/workspaces/cinema-ticket-booking/src/main.cpp",
+  "output": "CMakeFiles/cinema.dir/src/main.cpp.o"
+}
+]
