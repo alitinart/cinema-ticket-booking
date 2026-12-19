@@ -2,6 +2,12 @@
 build/
 cmake-build-*/
 out/
+# Skedaret qe krijon cmake kur ekzekutohet ne rrenjen e projektit
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+compile_commands.json
 *.o
 *.obj
 *.exe
