@@ -20,7 +20,7 @@ Versioni 1.0 është i plotë. Secila veçori u shtua me pull request të veçan
 
 ## Si ta nisësh
 
-Të duhen Git, CMake 3.10+ dhe një kompajler C++17, si `g++`, `clang++` ose Visual Studio 2019+.
+Të duhen Git dhe një kompajler C++17, si `g++`, `clang++` ose Visual Studio 2019+. CMake 3.10+ rekomandohet, por nuk është i domosdoshëm.
 
 ```bash
 git clone https://github.com/alitinart/cinema-ticket-booking.git
@@ -31,6 +31,13 @@ cmake --build build
 ```
 
 Në Windows programi është te `build\Debug\cinema.exe`. Nise nga dosja kryesore e projektit, që të gjejë `data/`.
+
+Pa CMake, mjafton kompajleri:
+
+```bash
+g++ -std=c++17 -Iinclude src/*.cpp -o cinema
+./cinema
+```
 
 ## Struktura
 
