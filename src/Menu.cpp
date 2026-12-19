@@ -51,7 +51,7 @@ void Menu::adminMenu() {
                 if (ok) {
                     printSuccess("Filmi u fshi.");
                 } else {
-                    printError("Filmi nuk u gjet.");
+                    printError("Filmi nuk u fshi. Nuk ekziston ose ka bileta te shitura.");
                 }
                 break;
             }
@@ -61,7 +61,11 @@ void Menu::adminMenu() {
                 std::string time = readLine("Ora (HH:MM): ");
                 int hall = readInt("Numri i salles: ", 1, 100);
                 int id = cinema.addShowtime(movieId, date, time, hall);
-                printSuccess("Shfaqja u shtua me ID: " + std::to_string(id));
+                if (id == -1) {
+                    printError("Ky film nuk ekziston.");
+                } else {
+                    printSuccess("Shfaqja u shtua me ID: " + std::to_string(id));
+                }
                 break;
             }
             case 4: {
