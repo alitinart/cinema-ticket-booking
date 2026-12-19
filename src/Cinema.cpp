@@ -191,11 +191,22 @@ const std::vector<Ticket>& Cinema::getTickets() const {
 // =====================================================================
 
 long long Cinema::totalRevenueCents() const {
-    // TODO(Hadi): mblidh priceCents e te gjitha biletave.
-    return 0;
+    long long total = 0;
+    for (const auto& t : tickets) {
+        total += t.priceCents;
+    }
+    return total;
 }
 
-long long Cinema::revenueForMovieCents(int /*movieId*/) const {
-    // TODO(Hadi): mblidh vetem biletat e shfaqjeve te ketij filmi.
-    return 0;
+long long Cinema::revenueForMovieCents(int movieId) const {
+    long long total = 0;
+    for (const auto& t : tickets) {
+        for (const auto& s : showtimes) {
+            if (s.id == t.showtimeId && s.movieId == movieId) {
+                total += t.priceCents;
+                break;
+            }
+        }
+    }
+    return total;
 }
