@@ -1,5 +1,8 @@
 // Pronar: Hadi Kicaj
 #include "Ticket.h"
+#include <iomanip>
+#include <iostream>
+#include "SeatMap.h"
 long long calculatePrice(TicketType type) {
     switch (type) {
         case TicketType::Adult:   return BASE_PRICE_CENTS;
@@ -20,7 +23,17 @@ std::string ticketTypeName(TicketType type) {
     return "I panjohur";
 }
 
-void printReceipt(const Ticket& /*ticket*/, const Movie& /*movie*/, const Showtime& /*showtime*/) {
-    // TODO(Hadi): shtyp nje fature te bukur: filmi, data, ora, salla, ulesja,
-    // lloji i biletes, cmimi.
+void printReceipt(const Ticket& ticket, const Movie& movie, const Showtime& showtime) {
+    std::cout << "======================================\n";
+    std::cout << "           FATURA - BILETA\n";
+    std::cout << "======================================\n";
+    std::cout << "Filmi:    " << movie.title << "\n";
+    std::cout << "Data:     " << showtime.date << "\n";
+    std::cout << "Ora:      " << showtime.time << "\n";
+    std::cout << "Salla:    " << showtime.hall << "\n";
+    std::cout << "Vendi:    Rreshti " << ticket.row << ", Kolona " << ticket.col << "\n";
+    std::cout << "Lloji:    " << ticketTypeName(ticket.type) << "\n";
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "Cmimi:    " << (ticket.priceCents / 100.0) << " EUR\n";
+    std::cout << "======================================\n";
 }
