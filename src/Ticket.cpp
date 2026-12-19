@@ -27,11 +27,13 @@ void printReceipt(const Ticket& ticket, const Movie& movie, const Showtime& show
     std::cout << "======================================\n";
     std::cout << "           FATURA - BILETA\n";
     std::cout << "======================================\n";
+    std::cout << "Bileta nr: " << ticket.id << "\n";
+    std::cout << "Klienti:  " << ticket.customerName << "\n";
     std::cout << "Filmi:    " << movie.title << "\n";
     std::cout << "Data:     " << showtime.date << "\n";
     std::cout << "Ora:      " << showtime.time << "\n";
     std::cout << "Salla:    " << showtime.hall << "\n";
-    std::cout << "Vendi:    Rreshti " << ticket.row << ", Kolona " << ticket.col << "\n";
+    std::cout << "Vendi:    " << SeatMap::seatLabel(ticket.row, ticket.col) << "\n";
     std::cout << "Lloji:    " << ticketTypeName(ticket.type) << "\n";
     std::cout << std::fixed << std::setprecision(2);
     std::cout << "Cmimi:    " << (ticket.priceCents / 100.0) << " EUR\n";
